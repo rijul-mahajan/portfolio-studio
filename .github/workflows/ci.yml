@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,7 +28,7 @@ jobs:
   # Publishes to GitHub Pages once the repository is public and Pages is set to "GitHub Actions".
   deploy:
     needs: check
-    if: github.event_name == 'push' && !github.event.repository.private
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
     runs-on: ubuntu-latest
     permissions:
       pages: write
