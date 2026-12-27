@@ -1,0 +1,30 @@
+/* Folio: magazine pacing, light serif display, oversized pictures. */
+:root { --page: 80rem; --h2: calc(clamp(2.5rem, 6vw, 4.75rem) * var(--scale)); }
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; }
+.site-header { max-width: none; }
+.brand { font-weight: 500; font-size: 1.25rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; padding-block: calc(var(--gap) * 0.25) var(--gap); }
+.hero.no-portrait { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--gap) * 0.75); }
+.hero-main { display: grid; gap: var(--step); justify-items: start; }
+.hero h1 { font-size: calc(clamp(3.25rem, 8.4vw, 7.75rem) * var(--scale)); line-height: 0.92; letter-spacing: -0.045em; }
+.hero .role { color: var(--accent-ink); font-size: 1.125rem; }
+.hero .tagline { max-width: 34ch; font: 400 clamp(1.25rem, 2vw, 1.625rem)/1.4 var(--font-heading); }
+.hero .portrait { aspect-ratio: 4 / 5; }
+
+.section > h2 { padding-bottom: 0.35em; border-bottom: 1px solid var(--line); }
+.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--step) clamp(2rem, 5vw, 5rem); }
+.about > h2 { border: 0; padding: 0; margin: 0; }
+.lead { font: 400 clamp(1.25rem, 1.8vw, 1.5rem)/1.5 var(--font-heading); }
+.projects-showcase .cover { aspect-ratio: 5 / 4; }
+.projects-showcase h3 { font-size: calc(clamp(2rem, 4vw, 3.25rem) * var(--scale)); line-height: 1; }
+.tags { gap: 0.2rem 1rem; }
+.tags li { border: 0; padding: 0; color: var(--muted); }
+.entry h3, .post h3, .skill h3 { font-size: calc(clamp(1.5rem, 2.2vw, 1.875rem) * var(--scale)); }
+.rows .entry:first-child, .post:first-child { border-top: 0; padding-top: 0; }
+.invitation { font-weight: 400; font-size: calc(clamp(1.75rem, 3.6vw, 2.75rem) * var(--scale)); line-height: 1.15; }
+
+@media (max-width: 52rem) {
+  .hero, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero .portrait { order: -1; aspect-ratio: 1; }
+}

@@ -1,0 +1,55 @@
+/* Poster: the name as the picture. Fields of accent colour open and close the page. */
+:root { --page: 90rem; --h2: calc(clamp(2.75rem, 8vw, 7rem) * var(--scale)); }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; }
+.site-header { max-width: none; background: var(--accent); color: var(--on-accent); transition: background 0.3s, color 0.3s; }
+.site-header .site-nav a { color: inherit; }
+.site-header .site-nav a[aria-current] { text-decoration: underline; }
+.scrolled .site-header { background: var(--bg); color: var(--ink); }
+
+main > .hero {
+  max-width: none; container-type: inline-size;
+  display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--step) * 2);
+  min-height: calc(100vh - 4rem); padding-block: 1rem var(--gutter);
+  background: var(--accent); color: var(--on-accent);
+}
+.hero h1 { font-size: min(calc(112cqi / var(--word)), calc(66vh / var(--lines))); line-height: 0.8; letter-spacing: -0.055em; margin-left: -0.035em; padding-block: 0.06em 0.1em; overflow-wrap: normal; }
+.hero-foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--step) var(--gutter); align-items: end; }
+.hero-foot > div { display: grid; gap: 0.75rem; justify-items: start; }
+.hero .portrait { width: min(100%, 15rem); aspect-ratio: 1; border-radius: var(--radius); }
+.hero .role { font-weight: 700; font-size: 1.25rem; }
+.hero .tagline { font-size: 1.1875rem; line-height: 1.4; max-width: 34ch; }
+.hero .status::before { background: currentColor; }
+.hero .button { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+.hero .button.quiet { background: none; color: inherit; border-color: currentColor; }
+.hero .button:hover { background: none; color: inherit; border-color: currentColor; }
+.hero .button.quiet:hover { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+
+.section > h2 { margin-bottom: 0.45em; }
+.lead { font-size: clamp(1.375rem, 2.8vw, 2.25rem); line-height: 1.25; letter-spacing: -0.02em; max-width: 36ch; font-weight: 500; }
+.projects-showcase { gap: calc(var(--gap) * 0.7); }
+.projects-showcase .project:nth-child(n) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.projects-showcase .project:nth-child(n) .cover { order: 0; aspect-ratio: 16 / 9; }
+.projects-showcase .project-text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gutter); }
+.projects-showcase .project-text > * { grid-column: 2; }
+.projects-showcase .project-text > h3 { grid-column: 1; grid-row: 1 / span 5; font-size: calc(clamp(2rem, 5.5vw, 4.75rem) * var(--scale)); }
+.entry h3, .post h3, .skill h3 { font-size: calc(clamp(1.5rem, 2.6vw, 2.25rem) * var(--scale)); line-height: 1; }
+.rows .entry, .post { border-top: 2px solid var(--ink); }
+.rows .entry:last-child, .post:last-child { border-bottom: 0; }
+.plain li { border-top-color: var(--ink); }
+.tags li { border-color: var(--ink); }
+
+main > .contact:last-child { max-width: none; margin-top: calc(var(--gap) / 2); padding-block: calc(var(--gap) * 0.7); background: var(--accent); color: var(--on-accent); }
+.contact:last-child :is(.meta, .email a, .invitation a) { color: inherit; }
+.contact:last-child .button { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+.contact:last-child .copy, .contact:last-child :is(input, textarea) { border-color: currentColor; background: none; }
+.contact:last-child :focus-visible, .hero :focus-visible { outline-color: currentColor; }
+main:has(> .contact:last-child) + .site-footer { max-width: none; margin-top: 0; background: var(--accent); color: var(--on-accent); }
+.email { font-weight: 800; font-size: calc(clamp(1.5rem, 3.6vw, 3rem) * var(--scale)); letter-spacing: -0.04em; }
+.copy { letter-spacing: 0; font-weight: 500; }
+
+@media (max-width: 52rem) {
+  main > .hero { min-height: calc(100svh - 4.75rem); }
+  .menu-open .site-header { background: var(--bg); color: var(--ink); }
+  .projects-showcase .project-text { grid-template-columns: minmax(0, 1fr); }
+  .projects-showcase .project-text > :nth-child(n) { grid-area: auto; }
+}

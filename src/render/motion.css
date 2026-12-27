@@ -1,0 +1,26 @@
+/* Entrances. Scroll reveals use native scroll-driven animation, so there is no script and content
+   simply stays visible in browsers without support. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes settle { from { opacity: 0; transform: scale(1.03); } }
+
+  .hero h1, .hero .role, .hero .tagline, .hero .actions, .hero .status, .tile, .side > * { animation: rise 0.9s var(--ease) both; }
+  .hero .tagline, .side > :nth-child(2) { animation-delay: 0.08s; }
+  .hero .actions, .hero .status, .side > :nth-child(3) { animation-delay: 0.16s; }
+  .hero .portrait { animation: settle 1.2s var(--ease) both; }
+  /* The editor preview replays entrances only when the template changes. */
+  .is-editing .hero *, .is-editing .side > *, .is-editing .tile { animation: none; }
+
+  @supports (animation-timeline: view()) {
+    .section > h2, .project, .entry, .skill, .post, .contact-text, .contact-form, .lead {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+@media print { *, *::before, *::after { animation: none !important; } }

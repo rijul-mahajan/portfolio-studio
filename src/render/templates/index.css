@@ -1,0 +1,32 @@
+/* Index: a ruled twelve-column sheet. Labels sit left, content right. */
+:root { --page: 84rem; --label: minmax(0, 3fr) minmax(0, 9fr); }
+.site-header { border-bottom: 1px solid var(--ink); max-width: none; }
+.brand { font-weight: 500; }
+
+.hero { display: grid; grid-template-columns: var(--label); gap: var(--step) var(--gutter); padding-block: calc(var(--gap) * 0.55) calc(var(--gap) * 0.75); }
+.hero-side { grid-area: 1 / 1; display: grid; gap: 0.35rem; align-content: start; padding-top: 0.9rem; }
+.hero-main { grid-area: 1 / 2; display: grid; gap: calc(var(--step) * 1.4); justify-items: start; }
+.hero h1 { font-size: calc(clamp(3rem, 9.4vw, 8.5rem) * var(--scale)); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.04em; }
+.hero .tagline { max-width: 32ch; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.35; letter-spacing: -0.01em; }
+.hero .portrait { grid-area: 1 / 1; align-self: end; width: min(100%, 15rem); aspect-ratio: 4 / 5; }
+.hero:has(.portrait) { min-height: 34rem; }
+
+.section { position: relative; display: grid; grid-template-columns: var(--label); gap: var(--step) var(--gutter); padding-block: 0 var(--gap); }
+.section::before { content: ''; grid-column: 1 / -1; height: 1px; background: var(--ink); }
+.section > h2 { position: sticky; top: 5rem; align-self: start; margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.6; letter-spacing: 0; }
+.lead { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.4; letter-spacing: -0.01em; max-width: 44ch; }
+.projects-list .project:first-child, .rows .entry:first-child, .post:first-child { border-top: 0; padding-top: 0.2rem; }
+.projects-list h3 { font-size: calc(clamp(1.75rem, 3.4vw, 3rem) * var(--scale)); font-weight: 500; letter-spacing: -0.035em; line-height: 1; transition: color 0.2s; }
+.projects-list .project:hover h3 { color: var(--accent-ink); }
+.tags li { border: 0; padding: 0; color: var(--muted); }
+.tags li:not(:last-child)::after { content: ','; }
+.email { font-size: calc(clamp(1.375rem, 3.4vw, 2.75rem) * var(--scale)); letter-spacing: -0.03em; }
+
+@media (max-width: 52rem) {
+  :root { --label: minmax(0, 1fr); }
+  .hero:has(.portrait) { min-height: 0; }
+  .hero > :nth-child(n) { grid-area: auto; }
+  .hero .portrait { width: 60%; margin-top: 1rem; }
+  .hero-side { padding-top: 0; }
+  .section > h2 { position: static; color: var(--muted); }
+}

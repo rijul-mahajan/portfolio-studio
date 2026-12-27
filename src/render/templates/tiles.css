@@ -1,0 +1,44 @@
+/* Tiles: soft panels, with the essentials assembled on the first screen. */
+:root { --page: 78rem; --tile: clamp(1.5rem, 3vw, 2.5rem); --gap: calc(clamp(4rem, 8vw, 7rem) * var(--spacing)); --seam: clamp(0.6rem, 1.2vw, 1rem); }
+.site-header { max-width: none; }
+.hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: var(--seam); min-height: min(44rem, calc(100vh - 5rem)); padding-bottom: calc(var(--gap) / 2); }
+.tile, .hero .portrait { border-radius: var(--radius); }
+.tile { padding: var(--tile); background: var(--surface); }
+.intro { grid-column: span 8; grid-row: span 2; display: grid; gap: var(--step); align-content: end; justify-items: start; background: var(--accent); color: var(--on-accent); }
+.no-portrait .intro { grid-column: 1 / -1; grid-row: auto; padding-top: calc(var(--tile) * 3); }
+.intro .role { margin-bottom: auto; font-weight: 500; }
+.hero h1 { font-size: calc(clamp(2.75rem, 6.6vw, 5.75rem) * var(--scale)); line-height: 0.95; letter-spacing: -0.045em; }
+.hero .tagline { max-width: 38ch; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.45; }
+.intro .button { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+.intro .button.quiet { background: none; color: inherit; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.intro .button:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.hero .portrait { grid-column: span 4; min-height: 16rem; }
+.hero .portrait img { position: relative; }
+.place { grid-column: span 4; display: grid; gap: 0.35rem; align-content: end; }
+.place .location { font: 600 calc(clamp(1.25rem, 2vw, 1.625rem) * var(--scale))/1.15 var(--font-heading); letter-spacing: -0.02em; }
+.elsewhere { grid-column: 1 / -1; padding-block: 1.1rem; }
+.no-portrait .place { grid-column: span 5; }
+.no-portrait .elsewhere { grid-column: auto / span 7; display: grid; align-content: end; }
+.hero.no-portrait { min-height: 0; grid-template-rows: auto; }
+.elsewhere .socials a { text-decoration: none; font-weight: 500; }
+
+.section { padding-block: calc(var(--gap) / 2); }
+.section > h2 { letter-spacing: -0.035em; }
+.about .section-body, .contact .section-body { padding: calc(var(--tile) * 1.25); background: var(--surface); border-radius: var(--radius); }
+.projects-grid { gap: var(--seam); }
+.projects-grid .project { display: flex; flex-direction: column; padding: 0.7rem; background: var(--surface); border-radius: var(--radius); }
+.projects-grid .cover { border-radius: max(0px, calc(var(--radius) - 0.7rem)); margin: 0; }
+.projects-grid .project-text { padding: 1.25rem 0.9rem 0.9rem; }
+.tags li { border: 0; background: var(--tint); }
+.rows, .posts, .skills-tags, .skills-columns { display: grid; gap: var(--seam); }
+.rows .entry, .post, .skill, .rows .entry:last-child, .post:last-child { padding: calc(var(--tile) * 0.75) var(--tile); border: 0; background: var(--surface); border-radius: var(--radius); }
+.skills-tags { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.contact-form input, .contact-form textarea { background: var(--bg); }
+
+@media (max-width: 52rem) {
+  .hero { min-height: 0; }
+  .hero > :nth-child(n) { grid-column: 1 / -1; grid-row: auto; }
+  .intro { padding-top: calc(var(--tile) * 2.5); }
+  .intro .role { margin-bottom: 0; }
+  .hero .portrait { aspect-ratio: 4 / 3; }
+}
